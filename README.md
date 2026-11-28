@@ -3,34 +3,30 @@ afperpack
 
 Personal package/preferences.
 
-For more details,  see the documentation,
-[afperpack.pdf](http://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf)
+For more details,  see the [documentation](http://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf).
 	
 --------------
 
 ## Requirements
-* none besides a fairly recent LaTeX distribution as recent as 2022/06/01
-(with the new in kernel *\ProcessKeyOptions* and *\NewDocumentCommand*).
+* none besides a fairly recent LaTeX distribution as recent as [2026/06/01](https://ctan.org/pkg/l3kernel).
 
 ## Installation
 The stable version is available at [CTAN](https://ctan.org/pkg/afperpack).
 
 ## Usage
-### Stable version
 Just place
 ```latex
   \usepackage{afperpack}
 ```
-
-in the preamble and compile away.
+in the preamble, for further details, see the [documentation](https://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf).
 
 ## Contacting Author
 
 For bug reports and enhancement suggestions, the preferred way is to use
 [the project's issue page](https://github.com/alceu-frigeri/afperpack/issues).
+
 Please be ready to provide an example code showing the bug, if any.
 
-Please do not use the issue page for generic help on how to use the package.
 
 * git: https://github.com/alceu-frigeri/afperpack
 
@@ -48,29 +44,35 @@ This work has the LPPL maintenance status *maintained*.
 The Current Maintainer of this work is Alceu Frigeri
 
 -------------
+
 ## This work consist of the files
 
 * afperpack.sty
-    - the package itself
+  - the package itself
     
 * README.md  (this file)
-    - quick introduction
+  - quick introduction
 
 * afperpack.tex
-    - package documentation
+  - package documentation
 * afperpack.pdf
-    - documentation in PDF format
+  - documentation in PDF format
     
 -------------
 
 ## Change log
-* Version 1.0b (this)
-    - switching over pkginfograb package's info
-    - adding package options: landscape/quests/fxgraph/dotncross
+
+* Version 1.1 (this)
+  - using \\pkginfograbProvidesExplPackage
+  - added \\SetHs (helper cmd for bode diagrams, to be used with tikzfxgraph)
+
+* Version 1.0b
+  - switching over pkginfograb package's info
+  - adding package options: landscape/quests/fxgraph/dotncross
 
 * Version 1.0a
-    - correcting a few typos in documentation (including #1) and (argh) .sty file
-    - added a (forgotten) optional parameter to \cab (see documentation).
+  - correcting a few typos in documentation (including #1) and (argh) .sty file
+  - added a (forgotten) optional parameter to \\cab (see documentation).
 
 * Version 1.0 
-    - Initial setup.
+  - Initial setup.
