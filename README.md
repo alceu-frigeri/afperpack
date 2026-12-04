@@ -3,12 +3,14 @@ afperpack
 
 Personal package/preferences.
 
-For more details,  see the [documentation](http://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf).
+For more details,  see the 
+[documentation](http://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf).
 	
 --------------
 
 ## Requirements
-* none besides a fairly recent LaTeX distribution as recent as [2026/06/01](https://ctan.org/pkg/l3kernel).
+* none besides a fairly recent LaTeX distribution as recent as 
+[2026/06/01](https://ctan.org/pkg/l3kernel).
 
 ## Installation
 The stable version is available at [CTAN](https://ctan.org/pkg/afperpack).
@@ -18,15 +20,15 @@ Just place
 ```latex
   \usepackage{afperpack}
 ```
-in the preamble, for further details, see the [documentation](https://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf).
+in the preamble, for further details, see the 
+[documentation](https://mirrors.ctan.org/macros/latex/contrib/afperpack/doc/afperpack.pdf).
 
 ## Contacting Author
 
 For bug reports and enhancement suggestions, the preferred way is to use
-[the project's issue page](https://github.com/alceu-frigeri/afperpack/issues).
+[the project's issues page](https://github.com/alceu-frigeri/afperpack/issues).
 
 Please be ready to provide an example code showing the bug, if any.
-
 
 * git: https://github.com/alceu-frigeri/afperpack
 
@@ -62,7 +64,12 @@ The Current Maintainer of this work is Alceu Frigeri
 
 ## Change log
 
-* Version 1.1 (this)
+* Version 1.1a (this)
+  - fixed \\SetHs missing \<cs>fxphi
+  - better expltool (linter) compliance
+  - documentation typos.
+
+* Version 1.1
   - using \\pkginfograbProvidesExplPackage
   - added \\SetHs (helper cmd for bode diagrams, to be used with tikzfxgraph)
 

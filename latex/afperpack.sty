@@ -12,7 +12,7 @@
 %%
 %% The Current Maintainer of this work is Alceu Frigeri
 %%
-%% This is version {1.1} {2026/11/28}
+%% This is version {1.1a} {2026/12/04}
 %%
 %% The list of files that compose this work can be found in the README.md file at
 %% https://ctan.org/pkg/afperpack
@@ -37,8 +37,8 @@
   {
      name        = {afperpack} ,
      prefix      = {afperpack} ,
-     date        = {2026/11/28},
-     version     = {1.1} ,
+     date        = {2026/12/04},
+     version     = {1.1a} ,
      description = {afperpack personal package/preferences.}
   }
 %%%%%%%
@@ -278,7 +278,7 @@
       { 
         \PassOptionsToPackage { \l__afperpack_fxgraph_tl } { tikzfxgraph } 
       }
-    \RequirePackage [ no~ domain~ warning ] { tikzfxgraph }   
+    \RequirePackage [ no ~ domain ~ warning ] { tikzfxgraph }   
   }
 
 
@@ -305,24 +305,24 @@
     semester .tl_set:N    = \l__afperpack_sem_tl ,
     semester .default:n   = { 202x / y } ,
 
-    name~ label .tl_set:N = \l__afperpack_name_label_tl ,
-    name~ label .default:n = { Nome } ,
+    name ~ label .tl_set:N = \l__afperpack_name_label_tl ,
+    name ~ label .default:n = { Nome } ,
 
-    id~ label .tl_set:N   = \l__afperpack_id_label_tl ,
-    id~ label .default:n  = { Cartão } ,
+    id ~ label .tl_set:N   = \l__afperpack_id_label_tl ,
+    id ~ label .default:n  = { Cartão } ,
 
-    duo~ label .tl_set:N  = \l__afperpack_duo_label_tl ,
-    duo~ label .default:n = { Dupla } ,
+    duo ~ label .tl_set:N  = \l__afperpack_duo_label_tl ,
+    duo ~ label .default:n = { Dupla } ,
 
     simplegrad .bool_set:N = \l__afperpack_simplegrad_bool ,
     
-    simplegrad~ text .tl_set:N  = \l__afperpack_simplegrad_tl ,
-    simplegrad~ text .default:n = 
+    simplegrad ~ text .tl_set:N  = \l__afperpack_simplegrad_tl ,
+    simplegrad ~ text .default:n = 
       {
-        Assinalar~ um~ “\textbf { X }”,~ no~ tipo~ de~ correção~ a~ ser~ realizada.
+        Assinalar ~ um ~ “\textbf { X }”,~ no ~ tipo ~ de ~ correção ~ a ~ ser ~ realizada.
   			  \begin { description }
-   	        \item [ (~\ )~ Simplificada ]~	Será~ atribuída~ uma~ nota~ igual~ a~ $3$~ –--~ independente~ do~ que~ estiver~ escrito~ na~ prova.
-   	        \item [ (~\ )~ Completa ]~	Todas~ as~ questões~ serão~ corrigidas~ e~ a~ nota~ será~ dada~ pela~ soma~ dos~ pontos~ obtidos~ em~ cada~ questão.~ Neste~ caso,~ a~ nota~ estará~ no~ intervalo~ $ [ 0;10 ] $.
+   	        \item [ ( ~\ ) ~ Simplificada ]~	Será~ atribuída ~ uma ~ nota ~ igual ~ a ~ $3$~ –--~ independente ~ do ~ que ~ estiver ~ escrito ~ na ~ prova.
+   	        \item [ ( ~\ ) ~ Completa ]~	Todas ~ as ~ questões ~ serão ~ corrigidas ~ e ~ a ~ nota ~ será~ dada ~ pela ~ soma ~ dos ~ pontos ~ obtidos ~ em ~ cada ~ questão.~ Neste ~ caso,~ a ~ nota ~ estará~ no ~ intervalo ~ $ [ 0;10 ] $.
           \end { description }
       } ,
 
@@ -333,8 +333,8 @@
     default .meta:n = 
       {
         uni , dept , class , classcode , exam , sem , 
-        duo~ label, id~ label , name~ label , 
-        simplegrad~ text ,
+        duo ~ label, id ~ label , name ~ label , 
+        simplegrad ~ text ,
         simplegrad = false , duo = false , nonames = false ,
       } ,
     default .value_forbidden:n = true ,
@@ -348,7 +348,7 @@
   	  \begin { minipage } { .6\textwidth }
         #1
       \end { minipage }
-  	} \\ [ 3ex ]
+  	} \\[3ex]
   }
 \cs_generate_variant:Nn \__afperpack_fbox:n { o }
 
@@ -371,7 +371,7 @@
           \tl_set:Nn \l_tmpa_tl { } 
         }
         { 
-          \tl_set:Nn \l_tmpa_tl { \ ~-\ ~} 
+          \tl_set:Nn \l_tmpa_tl { \ ~-\ ~ } 
         }
     \bool_lazy_or:nnTF 
       { \tl_if_blank_p:V \l__afperpack_exam_tl } 
@@ -380,7 +380,7 @@
           \tl_set:Nn \l_tmpb_tl { } 
         }
         { 
-          \tl_set:Nn \l_tmpb_tl { \ ~-\ ~} 
+          \tl_set:Nn \l_tmpb_tl { \ ~-\ ~ } 
         }
 
 %    \newpage
@@ -389,7 +389,7 @@
         \sc\large  \l__afperpack_uni_tl\\
         \l__afperpack_dept_tl\\        
         \l__afperpack_code_tl \l_tmpa_tl \l__afperpack_class_tl\\ 
-        \l__afperpack_exam_tl \l_tmpb_tl \l__afperpack_sem_tl\\ [ 2ex ]
+        \l__afperpack_exam_tl \l_tmpb_tl \l__afperpack_sem_tl\\[2ex]
       }
       
     \bool_if:nT { \l__afperpack_simplegrad_bool }
@@ -405,13 +405,13 @@
     
     \bool_if:nT { \l__afperpack_duo_bool }
       {
-        \\ [ -3ex ]
+        \\[-3ex]
         \l__afperpack_duo_label_tl :\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\ldots\vspace { 10mm }
         \l__afperpack_id_label_tl :\ldots\ldots\ldots\ldots\ldots\ldots
       }
     \tl_if_blank:nF { #2 }
       {
-        \\ [ -3ex ]
+        \\[-3ex]
         \__afperpack_fbox:n { #2 }
       } 
     \end { center }
@@ -484,6 +484,35 @@
     \tl_replace_all:cnn { \l__afperpack_fx_base_tl fx }
       { s } { x* { 0,1 } }
 
+
+
+
+
+    \bool_set_true:N \l__afperpack_Hs_first_bool
+
+    \seq_map_inline:Nn \l__afperpack_Hs_num_seq
+      {
+        \bool_if:NTF \l__afperpack_Hs_first_bool
+          {
+            \tl_set:cn { \l__afperpack_fx_base_tl fx phi } { atan2 ( imag ( ##1 ) , real ( ##1 ) ) }
+            \bool_set_false:N \l__afperpack_Hs_first_bool
+          }
+          {
+            \tl_put_right:cn { \l__afperpack_fx_base_tl fx phi } { + atan2 ( imag ( ##1 ) , real ( ##1 ) ) }
+          }
+      }
+
+    \seq_map_inline:Nn \l__afperpack_Hs_den_seq
+      {
+        \tl_put_right:cn { \l__afperpack_fx_base_tl fx phi } { - atan2 ( imag ( ##1 ) , real ( ##1 ) ) }
+      }
+
+    \tl_replace_all:cnn { \l__afperpack_fx_base_tl fx phi }
+      { s } { x* { 0,1 } }
+
+
+
+
     
     \tl_clear_new:c { \l__afperpack_fx_base_tl db }
     \bool_set_true:N \l__afperpack_Hs_first_bool
@@ -550,7 +579,7 @@
             \tl_put_right:ce { \l__afperpack_fx_base_tl phi } 
               { 
                 \exp_not:o \l__afperpack_fx_prefix_tl 
-                + \exp_not:N \phi ( \exp_not:n { ##1 }  ) 
+               ~ + \exp_not:N \phi ( \exp_not:n { ##1 }  ) 
                 \exp_not:o \l__afperpack_fx_postfix_tl 
               }
           }
@@ -564,7 +593,7 @@
         \tl_put_right:ce { \l__afperpack_fx_base_tl phi } 
           { 
                 \exp_not:o \l__afperpack_fx_prefix_tl 
-                - \exp_not:N \phi ( \exp_not:n { ##1 }  ) 
+               ~ - \exp_not:N \phi ( \exp_not:n { ##1 }  ) 
                 \exp_not:o \l__afperpack_fx_postfix_tl 
           }
       }

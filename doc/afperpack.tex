@@ -20,7 +20,7 @@
 %%
 %% The Current Maintainer of this work is Alceu Frigeri
 %%
-%% This is version {1.1} {2026/11/28}
+%% This is version {1.1a} {2026/12/04}
 %%
 %% The list of files that compose this work can be found in the README.md file at
 %% https://ctan.org/pkg/afperpack
@@ -38,7 +38,7 @@
 
 \begin{document}
 \tstitle{
-  author={Alceu Frigeri\footnote{\tsverb{https://github.com/alceu-frigeri/afperpack}}},
+  author={Alceu Frigeri\footnote{\tsfmt{\url{https://github.com/alceu-frigeri/afperpack}}}},
   date={\tsdate},
   title={The afperpack Package\break Personal settings and preferences \break Version \PkgInfo{afperpack}{version}}
   }
@@ -125,7 +125,7 @@ For example:
 \end{codedescribe}
 
 
-\begin{codedescribe}[code,new=2026/11/28]{\SetHs}
+\begin{codedescribe}[code,new=2026/11/28,update=2026/12/04]{\SetHs}
 \begin{codesyntax}%
 \tsmacro{\SetHs}[options]{num,den}
 \end{codesyntax}
@@ -137,7 +137,7 @@ Options can be any combination of the following keys:
   \describe{infix}{(default: \tsobj{{}} empty) When constructing \tsobj{\<base>db,\<base>phi}, these tokens will be inserted between the \tsobj[marg]{num,den}  terms.}
 \end{describelist*}
 \tsobj[marg]{num,den} are supposed to be two comma separated lists of terms, defining a transfer function \[H(s)=\frac{\prod{\langle num \rangle_i}}{\prod{\langle den \rangle_i}}\]
-This will create 4 commands, \tsobj{\<base>frac,\<base>db,\<base>phi,\<base>fx}, as follow:
+This will create 5 commands, \tsobj{\<base>frac,\<base>db,\<base>phi,\<base>fx,\<base>fxphi} as follow:
   \begin{describelist*}{code}
     \describe{\<base>frac}
       {Will be defined as 
@@ -151,13 +151,21 @@ This will create 4 commands, \tsobj{\<base>frac,\<base>db,\<base>phi,\<base>fx},
       {Will be defined as  
       
       \tsobj{20\!\cdot\! log_{10}\left|} \tsfmt{$\langle num \rangle_1$} \tsobj{\right|} 
+      
       \tsobj{+ 20\!\cdot\! log_{10}\left|} \tsfmt{$\langle num \rangle_2$} \tsobj{\right|} 
+      
       \tsfmt{\dots} 
+      
       \tsobj{+20\!\cdot\! log_{10}\left|} \tsfmt{$\langle num \rangle_n$} \tsobj{\right|}
       
+      ~
+      
       \tsobj{- 20\!\cdot\! log_{10}\left|} \tsfmt{$\langle den \rangle_1$} \tsobj{\right|} 
+      
       \tsobj{- 20\!\cdot\! log_{10}\left|} \tsfmt{$\langle den \rangle_2$} \tsobj{\right|} 
+      
       \tsfmt{\dots} 
+      
       \tsobj{-20\!\cdot\! log_{10}\left|} \tsfmt{$\langle den \rangle_m$} \tsobj{\right|}
       
       with the variable $s$ replaced by $jw$.
@@ -178,12 +186,35 @@ This will create 4 commands, \tsobj{\<base>frac,\<base>db,\<base>phi,\<base>fx},
       with the variable $s$ replaced by $jw$.
       }
     \describe{\<base>fx}
-      {Finally, this will be defined as:
+      {This will be defined as:
       
       \tsfmt{(} \tsfmt{$( \langle num \rangle_1 ) *$}\tsfmt{$( \langle num \rangle_2 ) *\dots$ }\tsfmt{$( \langle num \rangle_n )$} \tsfmt{)}  
       \tsfmt{ / }
       \tsfmt{(} \tsfmt{$( \langle den \rangle_1 ) *$}\tsfmt{$( \langle den \rangle_2 ) *\dots$ }\tsfmt{$( \langle den \rangle_m )$ }\tsfmt{)}
     
+      with the variable $s$ replaced by  $x*\{0,1\}$. Note this is meant to construct a \tsobj[pkg]{gnuplot} function.
+      }
+    \describe{\<base>fxphi}
+      {Finally, this will be defined as:
+      
+      \tsfmt{atan2(imag} \tsfmt{$( \langle num \rangle_1 )$} \tsfmt{),real} \tsfmt{$( \langle num \rangle_1 )$} \tsfmt{)}
+      
+       $+$ \tsfmt{atan2(imag} \tsfmt{$( \langle num \rangle_2 )$} \tsfmt{),real} \tsfmt{$( \langle num \rangle_2 )$} \tsfmt{)}
+       
+       $\dots$
+       
+       $+$ \tsfmt{atan2(imag} \tsfmt{$( \langle num \rangle_n )$} \tsfmt{),real} \tsfmt{$( \langle num \rangle_n )$} \tsfmt{)}
+      
+      ~
+      
+      $-$ \tsfmt{atan2(imag} \tsfmt{$( \langle den \rangle_1 )$} \tsfmt{),real} \tsfmt{$( \langle den \rangle_1 )$} \tsfmt{)}
+      
+      $-$ \tsfmt{atan2(imag} \tsfmt{$( \langle den \rangle_2 )$} \tsfmt{),real} \tsfmt{$( \langle den \rangle_2 )$} \tsfmt{)} 
+      
+      $\dots$
+      
+      $-$ \tsfmt{atan2(imag} \tsfmt{$( \langle den \rangle_m )$} \tsfmt{),real} \tsfmt{$( \langle den \rangle_m )$} \tsfmt{)} 
+          
       with the variable $s$ replaced by  $x*\{0,1\}$. Note this is meant to construct a \tsobj[pkg]{gnuplot} function.
       }
   \end{describelist*}
@@ -204,8 +235,12 @@ This will create 4 commands, \tsobj{\<base>frac,\<base>db,\<base>phi,\<base>fx},
   \phi (H(jw)) &=& \Hsphi
 \end{eqnarray*}
 
-Definition of \string\Hsfx\,: \  
-\meaning\Hsfx
+%Definition of \string\Hsfx\,: \  
+%\meaning\Hsfx
+%
+%Definition of \string\Hsfxphi\,: \  
+%\meaning\Hsfxphi
+
 \end{codestore}
 
 For example:
